@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<title>AKASH NEXUS AI 3.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#edf5ff;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:linear-gradient(135deg,#102c48,#19152d)}
+h1{font-size:23px;color:#42d9ff;margin:0}
+header p{color:#f5c66b;letter-spacing:2px}
+nav{display:flex;overflow:auto;gap:8px;padding:12px;background:#101a2b;position:sticky;top:0}
+button{border:0;border-radius:10px;padding:12px;background:#42d9ff;color:#06121b;font-weight:bold}
+nav button{white-space:nowrap;background:#203149;color:white}
+nav button.active{background:#42d9ff;color:#06121b}
+main{max-width:850px;margin:auto;padding:14px}
+.card{background:#101a2b;border:1px solid #2b405b;border-radius:15px;padding:16px;margin-bottom:14px}
+h2{color:#f5c66b;font-size:18px}
+input,textarea{width:100%;padding:13px;border-radius:10px;border:1px solid #344b69;background:#091321;color:white;margin:7px 0}
+textarea{min-height:100px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{background:#192b43;color:white;border:1px solid #34506b;text-align:left}
+.grid small{display:block;color:#a8bdd4;margin-top:5px;font-weight:normal}
+.page{display:none}
+.page.active{display:block}
+.result{padding:12px 0;border-bottom:1px solid #30445c}
+a{color:#42d9ff;overflow-wrap:anywhere}
+.muted{color:#9eb0c9;font-size:12px;line-height:1.5}
+.message{padding:12px;background:#1a2a40;border-radius:10px;margin:8px 0;white-space:pre-wrap}
+footer{text-align:center;color:#8296b0;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>👑 AKASH NEXUS AI 3.0</h1>
+<p>BEYOND THE FUTURE</p>
+GAMER • CREATOR • DIGITAL KING
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('chat',this)">AI Chat</button>
+<button onclick="showPage('search',this)">Search</button>
+<button onclick="showPage('files',this)">File Lab</button>
+<button onclick="showPage('settings',this)">Settings</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+<div class="card">
+<h2>Welcome Akash! 🚀</h2>
+<p>Your Personal AI Workspace</p>
+<p class="muted">Chat, Coding, Research aur File Analysis ek jagah.</p>
+</div>
+<div class="card">
+<h2>Quick Access</h2>
+<div class="grid">
+<button onclick="showPage('chat')">🤖 AI Chat<small>Personal Assistant</small></button>
+<button onclick="showPage('search')">🔎 Search<small>Internet Research</small></button>
+<button onclick="showPage('files')">📁 File Lab<small>File Analysis</small></button>
+<button onclick="showPage('settings')">⚙ Settings<small>API Connections</small></button>
+</div>
+</div>
+<div class="card">
+<h2>System Status</h2>
+<p class="muted">Interface: Ready</p>
+<p class="muted">GitHub Search: Available</p>
+<p class="muted">AI Backend: Pending Connection</p>
+<p class="muted">Telegram: Pending Connection</p>
+</div>
+</section>
+
+<section id="chat" class="page">
+<div class="card">
+<h2>🤖 Personal AI Assistant</h2>
+<div id="chatbox" class="message">Namaste Akash! AI backend connect hone ke baad main tumhare sawaalon ke jawab de sakunga.</div>
+<textarea id="question" placeholder="Apna sawaal likho..."></textarea>
+<button onclick="askAI()">SEND MESSAGE ➤</button>
+<p class="muted">AI ke real answers ke liye secure backend zaroori hai.</p>
+</div>
+</section>
+
+<section id="search" class="page">
+<div class="card">
+<h2>🌐 Universal Search</h2>
+<input id="searchText" placeholder="Kya search karna hai?">
+<div class="grid">
+<button onclick="platformSearch('youtube')">▶ YouTube<small>Videos & Tutorials</small></button>
+<button onclick="platformSearch('github')">⌘ GitHub<small>Projects & Code</small></button>
+<button onclick="platformSearch('telegram')">➤ Telegram<small>Public indexed content</small></button>
+<button onclick="platformSearch('google')">◎ Google<small>Web Research</small></button>
+<button onclick="platformSearch('facebook')">f Facebook<small>Public pages</small></button>
+<button onclick="platformSearch('instagram')">◎ Instagram<small>Public pages</small></button>
+</div>
+<div id="searchOutput"></div>
+</div>
+<div class="card">
+<h2>GitHub Live Search</h2>
+<input id="githubText" placeholder="Search public repositories">
+<button onclick="githubSearch()">SEARCH GITHUB</button>
+<div id="githubOutput"></div>
+</div>
+</section>
+
+<section id="files" class="page">
+<div class="card">
+<h2>📁 File Intelligence Lab</h2>
+<p class="muted">HTML, JS, CSS, CPP, Python aur text files ka preview.</p>
+<input type="file" id="upload">
+<div id="fileInfo"></div>
+<pre id="fileContent" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+</div>
+<div class="card">
+<h2>Security Note</h2>
+<p class="muted">APK aur ZIP execute nahi honge. Advanced security analysis ke liye backend scanner chahiye.</p>
+</div>
+</section>
+
+<section id="settings" class="page">
+<div class="card">
+<h2>⚙ Backend Connection</h2>
+<p class="muted">Apna HTTPS backend URL yahan configure karo. API keys HTML mein mat rakho.</p>
+<input id="backendURL" placeholder="https://your-backend.com/api/chat">
+<button onclick="saveBackend()">SAVE CONNECTION</button>
+<p id="saveStatus" class="muted"></p>
+</div>
+<div class="card">
+<h2>API Integration Checklist</h2>
+<p class="muted">
+Gemini: Backend required.<br>
+OpenAI: Backend required.<br>
+Claude: Backend required.<br>
+YouTube: Data API required.<br>
+Telegram: MTProto authorization required.<br>
+Facebook/Instagram: Approved Meta API permissions required.<br>
+GitHub: Public repository search enabled.
+</p>
+</div>
+</section>
+
+</main>
+
+<footer>AKASH NEXUS AI 3.0 · BEYOND THE FUTURE 👑</footer>
+
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(btn)btn.classList.add('active');
+window.scrollTo(0,0);
+}
+
+function platformSearch(type){
+let q=document.getElementById('searchText').value.trim();
+if(!q){alert('Pehle search likho');return;}
+let urls={
+youtube:'https://www.youtube.com/results?search_query=',
+github:'https://github.com/search?q=',
+telegram:'https://www.google.com/search?q=site%3At.me+',
+google:'https://www.google.com/search?q=',
+facebook:'https://www.google.com/search?q=site%3Afacebook.com+',
+instagram:'https://www.google.com/search?q=site%3Ainstagram.com+'
+};
+let url=urls[type]+encodeURIComponent(q);
+document.getElementById('searchOutput').textContent='Search opening: '+type;
+window.open(url,'_blank','noopener');
+}
+
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;',
+'"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+async function githubSearch(){
+let q=document.getElementById('githubText').value.trim();
+let out=document.getElementById('githubOutput');
+if(!q){alert('Search likho');return;}
+out.textContent='Searching GitHub...';
+try{
+let r=await fetch('https://api.github.com/search/repositories?q='+encodeURIComponent(q)+'&per_page=8');
+if(!r.ok)throw new Error('API error '+r.status);
+let d=await r.json();
+out.innerHTML=d.items.map(x=>
+'<div class="result"><a target="_blank" rel="noopener" href="'+x.html_url+'">'+escapeHTML(x.full_name)+'</a><p class="muted">'+escapeHTML(x.description||'No description')+' ⭐ '+x.stargazers_count+'</p></div>'
+).join('')||'No results found';
+}catch(e){out.textContent='Search failed: '+e.message;}
+}
+
+async function askAI(){
+let q=document.getElementById('question').value.trim();
+let box=document.getElementById('chatbox');
+if(!q)return;
+box.innerHTML+='<div class="message">You: '+escapeHTML(q)+'</div>';
+document.getElementById('question').value='';
+let url=localStorage.getItem('nexusBackend');
+if(!url){
+box.innerHTML+='<div class="message">AI backend abhi connect nahi hai. Settings mein backend URL configure karna hoga.</div>';
+return;
+}
+try{
+let r=await fetch(url,{
+method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({message:q})
+});
+if(!r.ok)throw new Error('Backend error '+r.status);
+let d=await r.json();
+box.innerHTML+='<div class="message">AI: '+escapeHTML(d.reply||d.message||'No response')+'</div>';
+}catch(e){
+box.innerHTML+='<div class="message">Connection error: '+escapeHTML(e.message)+'</div>';
+}
+}
+
+function saveBackend(){
+let url=document.getElementById('backendURL').value.trim();
+if(url&&!url.startsWith('https://')){
+alert('HTTPS URL use karo');
+return;
+}
+localStorage.setItem('nexusBackend',url);
+document.getElementById('saveStatus').textContent='Backend URL saved.';
+}
+
+document.getElementById('upload').addEventListener('change',async function(){
+let f=this.files[0];
+if(!f)return;
+document.getElementById('fileInfo').textContent=
+'File: '+f.name+' | Size: '+(f.size/1024).toFixed(1)+' KB';
+let ext=f.name.split('.').pop().toLowerCase();
+if(['txt','html','js','css','cpp','c','py','json','md','java'].includes(ext)){
+let t=await f.text();
+document.getElementById('fileContent').textContent=t.slice(0,15000);
+}else{
+document.getElementById('fileContent').textContent=
+'Is file ka advanced preview backend se add karna hoga.';
+}
+});
+</script>
+</body>
+</html>
